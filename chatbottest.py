@@ -1,23 +1,37 @@
 
-import tkinter as tk
-from tkinter import scrolledtext
-from datetime import datetime
 import random
+from datetime import datetime
 
-# Colors
-BG = "#112a3d"
-CHAT_BG = "#1c3548"
+import customtkinter as ctk
+
+# ---------------------------------
+# COLORS
+# ---------------------------------
+
+BG = "#0b1725"
+CARD = "#142438"
+BOT_COLOR = "#2c4157"
 YELLOW = "#f59e0b"
 WHITE = "#ffffff"
+GRAY = "#a5b7c9"
+
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
 
 
-# Chatbot responses
+# ---------------------------------
+# CHATBOT RESPONSES
+# ---------------------------------
+
 def chatbot_response(message):
     message = message.lower().strip()
 
     # Greetings
-    if message in ["hi", "hello", "hey", "hii", "good morning",
-                   "good evening", "good afternoon"]:
+    if message in [
+        "hi", "hello", "hey", "hii",
+        "good morning", "good evening",
+        "good afternoon"
+    ]:
         return random.choice([
             "Hello! How can I help you? 😊",
             "Hi there! Nice to meet you!",
@@ -31,7 +45,7 @@ def chatbot_response(message):
         return "My name is PyBot! I'm your Python assistant."
 
     elif "who are you" in message:
-        return "I'm a simple chatbot created using Python and Tkinter."
+        return "I'm a chatbot created using Python and CustomTkinter."
 
     elif "who created you" in message:
         return "I was created by a Python developer!"
@@ -43,60 +57,60 @@ def chatbot_response(message):
         return "I live inside your computer! 💻"
 
     # Programming
-    elif "what is python" in message:
-        return "Python is a popular programming language."
+    elif "python" in message:
+        return "Python is a popular programming language used for AI, web development, and automation."
 
-    elif "what is java" in message:
-        return "Java is an object-oriented programming language."
-
-    elif "what is html" in message:
-        return "HTML is used to create the structure of web pages."
-
-    elif "what is css" in message:
-        return "CSS is used to style and design websites."
-
-    elif "what is javascript" in message:
+    elif "javascript" in message:
         return "JavaScript makes websites interactive."
 
-    elif "what is tkinter" in message:
-        return "Tkinter is a Python library for building desktop GUIs."
+    elif "java" in message:
+        return "Java is an object-oriented programming language."
 
-    elif "what is ai" in message:
-        return "AI means Artificial Intelligence. It helps machines perform intelligent tasks."
+    elif "html" in message:
+        return "HTML is used to create the structure of web pages."
 
-    elif "what is machine learning" in message:
+    elif "css" in message:
+        return "CSS is used to style and design websites."
+
+    elif "tkinter" in message:
+        return "Tkinter is a Python library for building desktop applications."
+
+    elif "machine learning" in message:
         return "Machine learning allows computers to learn patterns from data."
 
-    elif "what is a database" in message:
+    elif message == "ai" or "artificial intelligence" in message:
+        return "AI helps computers perform tasks that normally require human intelligence."
+
+    elif "database" in message:
         return "A database stores and organizes information."
 
-    elif "what is sql" in message:
-        return "SQL is a language used to manage relational databases."
+    elif "sql" in message:
+        return "SQL is used to manage relational databases."
 
-    elif "what is github" in message:
+    elif "github" in message:
         return "GitHub is a platform for storing and sharing code."
 
-    elif "what is flutter" in message:
-        return "Flutter is a framework for building mobile, web, and desktop apps."
+    elif "flutter" in message:
+        return "Flutter is a framework for building mobile, web, and desktop applications."
 
-    elif "what is dart" in message:
+    elif "dart" in message:
         return "Dart is a programming language used with Flutter."
 
-    elif "what is an algorithm" in message:
-        return "An algorithm is a set of steps to solve a problem."
+    elif "algorithm" in message:
+        return "An algorithm is a step-by-step method to solve a problem."
 
-    elif "what is a variable" in message:
-        return "A variable stores a value in a program."
+    elif "variable" in message:
+        return "A variable stores information in a program."
 
-    elif "what is a function" in message:
+    elif "function" in message:
         return "A function is a reusable block of code."
 
-    elif "what is oop" in message:
+    elif "oop" in message:
         return "OOP means Object-Oriented Programming."
 
     # General conversation
     elif "thank" in message:
-        return "You're welcome! 😊"
+        return "You're welcome! Happy to help. 😊"
 
     elif "joke" in message:
         return random.choice([
@@ -127,7 +141,7 @@ def chatbot_response(message):
         return "Building projects is a great way to improve programming skills!"
 
     elif "weather" in message:
-        return "I can't check live weather yet, but I can learn!"
+        return "I can't check live weather yet."
 
     elif "music" in message:
         return "Music is a great way to relax! 🎵"
@@ -157,159 +171,253 @@ def chatbot_response(message):
         ])
 
 
-# Add message to chat
-def add_message(sender, message, tag):
-    chat_area.config(state=tk.NORMAL)
+# ---------------------------------
+# MAIN WINDOW
+# ---------------------------------
 
-    chat_area.insert(tk.END, sender + "\n", tag)
-    chat_area.insert(tk.END, message + "\n\n", tag)
-
-    chat_area.config(state=tk.DISABLED)
-    chat_area.see(tk.END)
-
-
-# Send message
-def send_message():
-    message = entry.get().strip()
-
-    if message == "":
-        return
-
-    add_message("You", message, "user")
-    entry.delete(0, tk.END)
-
-    reply = chatbot_response(message)
-    add_message("PyBot", reply, "bot")
+app = ctk.CTk()
+app.title("PyBot - Modern Chatbot")
+app.geometry("650x750")
+app.minsize(450, 550)
+app.configure(fg_color=BG)
 
 
-# Clear chat
-def clear_chat():
-    chat_area.config(state=tk.NORMAL)
-    chat_area.delete("1.0", tk.END)
-    chat_area.config(state=tk.DISABLED)
+# ---------------------------------
+# HEADER
+# ---------------------------------
 
-    add_message("PyBot", "Hello! How can I help you? 😊", "bot")
-
-
-# Main window
-window = tk.Tk()
-window.title("PyBot - Python Chatbot")
-window.geometry("550x650")
-window.minsize(400, 500)
-window.configure(bg=BG)
-
-# Header
-header = tk.Frame(window, bg=BG)
-header.pack(fill=tk.X, pady=15)
-
-title = tk.Label(
-    header,
-    text="🤖 PyBot Chatbot",
-    font=("Arial", 22, "bold"),
-    bg=BG,
-    fg=YELLOW
+header = ctk.CTkFrame(
+    app,
+    fg_color=CARD,
+    corner_radius=15
 )
-title.pack()
+header.pack(fill="x", padx=20, pady=(20, 10))
 
-subtitle = tk.Label(
+logo = ctk.CTkLabel(
     header,
-    text="Your Friendly Python Assistant",
-    font=("Arial", 11),
-    bg=BG,
-    fg=WHITE
+    text="🤖",
+    font=("Arial", 35)
 )
-subtitle.pack(pady=5)
+logo.pack(side="left", padx=15, pady=15)
 
-# Chat area
-chat_area = scrolledtext.ScrolledText(
-    window,
+header_text = ctk.CTkFrame(
+    header,
+    fg_color="transparent"
+)
+header_text.pack(side="left")
+
+title = ctk.CTkLabel(
+    header_text,
+    text="PyBot Chatbot",
+    font=("Arial", 24, "bold"),
+    text_color=WHITE
+)
+title.pack(anchor="w")
+
+status = ctk.CTkLabel(
+    header_text,
+    text="● Online  •  Your Python Assistant",
     font=("Arial", 12),
-    bg=CHAT_BG,
-    fg=WHITE,
-    wrap=tk.WORD,
-    padx=15,
-    pady=15,
-    borderwidth=0,
-    state=tk.DISABLED
+    text_color="#4ade80"
 )
-chat_area.pack(
-    fill=tk.BOTH,
+status.pack(anchor="w")
+
+
+# ---------------------------------
+# CHAT AREA
+# ---------------------------------
+
+chat_frame = ctk.CTkScrollableFrame(
+    app,
+    fg_color=CARD,
+    corner_radius=15
+)
+chat_frame.pack(
+    fill="both",
     expand=True,
     padx=20,
     pady=10
 )
 
-# Message colors
-chat_area.tag_config(
-    "user",
-    foreground=YELLOW,
-    spacing3=5
+
+# ---------------------------------
+# MESSAGE BUBBLES
+# ---------------------------------
+
+def add_message(sender, message):
+    is_user = sender == "You"
+
+    # Each message gets its own row
+    row = ctk.CTkFrame(
+        chat_frame,
+        fg_color="transparent"
+    )
+    row.pack(fill="x", padx=10, pady=8)
+
+    # User right, chatbot left
+    bubble = ctk.CTkFrame(
+        row,
+        fg_color=YELLOW if is_user else BOT_COLOR,
+        corner_radius=15
+    )
+    bubble.pack(
+        side="right" if is_user else "left",
+        padx=5
+    )
+
+    # Sender name
+    name_label = ctk.CTkLabel(
+        bubble,
+        text=sender,
+        font=("Arial", 11, "bold"),
+        text_color=BG if is_user else YELLOW,
+        anchor="w"
+    )
+    name_label.pack(
+        fill="x",
+        padx=12,
+        pady=(8, 0)
+    )
+
+    # Message text
+    message_label = ctk.CTkLabel(
+        bubble,
+        text=message,
+        font=("Arial", 13),
+        text_color=BG if is_user else WHITE,
+        wraplength=320,
+        justify="left",
+        anchor="w"
+    )
+    message_label.pack(
+        fill="x",
+        padx=12,
+        pady=5
+    )
+
+    # Timestamp
+    time_label = ctk.CTkLabel(
+        bubble,
+        text=datetime.now().strftime("%I:%M %p"),
+        font=("Arial", 10),
+        text_color=BG if is_user else GRAY,
+        anchor="e"
+    )
+    time_label.pack(
+        fill="x",
+        padx=12,
+        pady=(0, 8)
+    )
+
+    # Auto-scroll
+    app.after(
+        100,
+        lambda: chat_frame._parent_canvas.yview_moveto(1.0)
+    )
+
+
+# ---------------------------------
+# SEND MESSAGE
+# ---------------------------------
+
+def send_message(event=None):
+    message = entry.get().strip()
+
+    if not message:
+        return
+
+    add_message("You", message)
+    entry.delete(0, "end")
+
+    reply = chatbot_response(message)
+    add_message("PyBot", reply)
+
+
+# ---------------------------------
+# CLEAR CHAT
+# ---------------------------------
+
+def clear_chat():
+    for widget in chat_frame.winfo_children():
+        widget.destroy()
+
+    add_message(
+        "PyBot",
+        "Hello! 👋 I'm PyBot. How can I help you?"
+    )
+
+
+# ---------------------------------
+# INPUT AREA
+# ---------------------------------
+
+input_frame = ctk.CTkFrame(
+    app,
+    fg_color=CARD,
+    corner_radius=15
+)
+input_frame.pack(
+    fill="x",
+    padx=20,
+    pady=10
 )
 
-chat_area.tag_config(
-    "bot",
-    foreground=WHITE,
-    spacing3=5
-)
-
-# Input frame
-input_frame = tk.Frame(window, bg=BG)
-input_frame.pack(fill=tk.X, padx=20, pady=10)
-
-entry = tk.Entry(
+entry = ctk.CTkEntry(
     input_frame,
-    font=("Arial", 12),
-    bg=WHITE,
-    fg=BG,
-    relief=tk.FLAT
+    placeholder_text="Type your message...",
+    height=45,
+    font=("Arial", 13),
+    fg_color=BOT_COLOR,
+    border_width=0,
+    corner_radius=10
 )
 entry.pack(
-    side=tk.LEFT,
-    fill=tk.X,
+    side="left",
+    fill="x",
     expand=True,
-    ipady=12,
-    padx=(0, 10)
+    padx=10,
+    pady=10
 )
 
-# Send button
-send_button = tk.Button(
+send_button = ctk.CTkButton(
     input_frame,
     text="Send ➤",
     command=send_message,
-    bg=YELLOW,
-    fg=BG,
-    font=("Arial", 11, "bold"),
-    relief=tk.FLAT,
-    padx=15,
-    pady=10,
-    cursor="hand2"
+    width=95,
+    height=45,
+    fg_color=YELLOW,
+    hover_color="#d97706",
+    text_color=BG,
+    font=("Arial", 13, "bold"),
+    corner_radius=10
 )
-send_button.pack(side=tk.RIGHT)
+send_button.pack(
+    side="right",
+    padx=(0, 10)
+)
 
 # Clear button
-clear_button = tk.Button(
-    window,
-    text="Clear Chat",
+clear_button = ctk.CTkButton(
+    app,
+    text="🗑 Clear Conversation",
     command=clear_chat,
-    bg=BG,
-    fg=WHITE,
-    font=("Arial", 10),
-    relief=tk.FLAT,
-    cursor="hand2"
+    fg_color="transparent",
+    hover_color=CARD,
+    text_color=GRAY,
+    font=("Arial", 12)
 )
-clear_button.pack(pady=5)
+clear_button.pack(pady=(0, 10))
 
-# Enter key sends message
-entry.bind("<Return>", lambda event: send_message())
+# Press Enter to send
+entry.bind("<Return>", send_message)
 
 # Welcome message
 add_message(
     "PyBot",
-    "Hello! 👋 Welcome to PyBot.\nAsk me anything!",
-    "bot"
+    "Hello! 👋 Welcome to PyBot. How can I help you?"
 )
 
 entry.focus_set()
 
 # Start application
-window.mainloop()
+app.mainloop()
